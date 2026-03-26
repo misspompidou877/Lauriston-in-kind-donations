@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lauriston Girls' School — In-Kind Donation Pledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #1E2761;
+    --gold: #C8A951;
+    --gold-lt: #F0DFA0;
+    --off-white: #F7F8FC;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5a5e7a;
+    --border: #dde0ef;
+    --success: #166534;
+    --success-bg: #dcfce7;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--gold);
+  }
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 24px 32px;
+  }
+  .school-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 22px 24px 0;
+  }
+  .progress-steps {
+    display: flex;
+    gap: 0;
+    align-items: center;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+  .step-item:last-child { flex: 0 0 auto; }
+  .step-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background .3s, color .3s;
+  }
+  .step-dot.active { background: var(--navy); color: var(--white); }
+  .step-dot.done { background: var(--gold); color: var(--navy); }
+  .step-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color .3s;
+  }
+  .step-label.active { color: var(--navy); }
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    margin: 0 8px;
+    transition: background .3s;
+  }
+  .step-line.done { background: var(--gold); }
+
+  /* ── CARD ── */
+  .form-card {
+    max-width: 780px;
+    margin: 24px auto 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .card-head {
+    background: var(--navy);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-head-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-head-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 400;
+  }
+  .card-body { padding: 28px 28px 24px; }
+
+  /* ── FIELDS ── */
+  .field-grid { display: grid; gap: 16px; }
+  .col-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px) { .col-2 { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+  }
+  label .req { color: var(--gold); margin-left: 2px; }
+  input[type=text], input[type=email], input[type=tel], input[type=number],
+  select, textarea {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 13px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color .2s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+  }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5e7a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 36px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: -2px; }
+
+  /* ── RADIO CARDS ── */
+  .radio-group { display: grid; gap: 8px; }
+  .radio-grid-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px) { .radio-grid-2 { grid-template-columns: 1fr; } }
+  .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+  .radio-card label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .radio-card input:checked + label {
+    border-color: var(--navy);
+    background: #eef0f8;
+  }
+  .radio-card label:hover { border-color: var(--gold); }
+  .radio-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .radio-text strong { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 1px; }
+  .radio-text span { font-size: 11.5px; color: var(--muted); }
+
+  /* ── NOTICE BOX ── */
+  .notice {
+    background: #f0f3ff;
+    border-left: 3px solid var(--navy);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+  .notice strong { color: var(--navy); }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 11px 28px;
+    border-radius: 6px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary { background: var(--navy); color: var(--white); border: none; }
+  .btn-primary:hover { background: #161e52; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--navy); color: var(--navy); }
+
+  /* ── SUCCESS ── */
+  .success-screen {
+    max-width: 780px;
+    margin: 32px auto 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 52px 40px;
+    text-align: center;
+    display: none;
+  }
+  .success-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--success-bg);
+    color: var(--success);
+    font-size: 28px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .success-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .success-screen p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 480px; margin: 0 auto 8px; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    max-width: 780px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .gold-line { color: var(--gold); font-weight: 700; }
+
+  /* ── STEP VISIBILITY ── */
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    background: var(--off-white);
+  }
+  .upload-zone:hover { border-color: var(--gold); background: #fdfbf3; }
+  .upload-zone.has-files { border-color: var(--navy); background: #f0f3ff; }
+  .upload-icon { font-size: 22px; margin-bottom: 6px; }
+  .upload-main { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .upload-sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .file-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--off-white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 12px; color: var(--text);
+  }
+  .file-chip-remove { cursor: pointer; color: var(--muted); margin-left: 4px; }
+  .file-chip-remove:hover { color: #dc2626; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="school-label">Lauriston Girls' School Foundation</div>
+    <h1 class="header-title">In-Kind Donation Pledge</h1>
+    <p class="header-sub">Thank you for considering a gift to support our fundraising events. Your generosity makes a real difference to the Lauriston community.</p>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-steps">
+    <div class="step-item">
+      <div class="step-dot active" id="dot1">1</div>
+      <span class="step-label active" id="lbl1">About You</span>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-item">
+      <div class="step-dot" id="dot2">2</div>
+      <span class="step-label" id="lbl2">Your Gift</span>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-item">
+      <div class="step-dot" id="dot3">3</div>
+      <span class="step-label" id="lbl3">Event Preference</span>
+    </div>
+    <div class="step-line" id="line3"></div>
+    <div class="step-item">
+      <div class="step-dot" id="dot4">4</div>
+      <span class="step-label" id="lbl4">Review</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── STEP 1: ABOUT YOU ── -->
+<div class="form-card step-panel active" id="panel1">
+  <div class="card-head">
+    <div class="card-head-num">1</div>
+    <div class="card-head-title">About You</div>
+  </div>
+  <div class="card-body">
+    <div class="field-grid col-2" style="margin-bottom:16px;">
+      <div class="field">
+        <label>First Name <span class="req">*</span></label>
+        <input type="text" id="firstName" placeholder="Your first name"/>
+      </div>
+      <div class="field">
+        <label>Last Name <span class="req">*</span></label>
+        <input type="text" id="lastName" placeholder="Your last name"/>
+      </div>
+    </div>
+    <div class="field-grid col-2" style="margin-bottom:16px;">
+      <div class="field">
+        <label>Email Address <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="your@email.com"/>
+      </div>
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="04XX XXX XXX"/>
+      </div>
+    </div>
+    <div class="field-grid col-2" style="margin-bottom:16px;">
+      <div class="field">
+        <label>Family Name (as known at Lauriston)</label>
+        <input type="text" id="familyName" placeholder="e.g. Smith family"/>
+      </div>
+      <div class="field">
+        <label>Connection to Lauriston <span class="req">*</span></label>
+        <select id="connection">
+          <option value="">Please select…</option>
+          <option>Current family</option>
+          <option>Alumni / past family</option>
+          <option>Broader network / business</option>
+          <option>Staff member</option>
+          <option>Asked by a Lauriston family</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0;">
+      <label>Business or Organisation Name (if applicable)</label>
+      <input type="text" id="orgName" placeholder="e.g. Glow Skin Clinic"/>
+      <p class="hint">We will use this to profile your donation on our GalaBid platform and in event materials.</p>
+    </div>
+    <div class="field referring-field" id="referringFamilyWrap" style="margin-top:16px; display:none;">
+      <label>Name of the Lauriston family who connected you</label>
+      <input type="text" id="referringFamily" placeholder="e.g. The Johnson family"/>
+      <p class="hint">Where a Lauriston family has introduced you to us, we love to acknowledge their role — e.g. <em>"Generously donated by Glow Clinic, with thanks to the Johnson family."</em></p>
+    </div>
+    <div class="field" style="margin-top:16px; margin-bottom:0;">
+      <label>How would you like your donation acknowledged? <span class="req">*</span></label>
+      <p class="hint" style="margin-bottom:10px;">This is how your prize will be credited on the GalaBid platform and in event materials.</p>
+      <div class="radio-group">
+        <div class="radio-card">
+          <input type="radio" name="ackPref" id="ack1" value="Business name"/>
+          <label for="ack1">
+            <div class="radio-text">
+              <strong>Use my business name</strong>
+              <span>e.g. "Generously donated by Glow Skin Clinic"</span>
+            </div>
+          </label>
+        </div>
+        <div class="radio-card">
+          <input type="radio" name="ackPref" id="ack2" value="Family name"/>
+          <label for="ack2">
+            <div class="radio-text">
+              <strong>Use our family name</strong>
+              <span>e.g. "Generously donated by the Smith family"</span>
+            </div>
+          </label>
+        </div>
+        <div class="radio-card">
+          <input type="radio" name="ackPref" id="ack3" value="No acknowledgment"/>
+          <label for="ack3">
+            <div class="radio-text">
+              <strong>No acknowledgment needed</strong>
+              <span>We are happy to donate anonymously</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+        <div class="btn-row">
+      <button class="btn btn-primary" onclick="goTo(2)">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── STEP 2: YOUR GIFT ── -->
+<div class="form-card step-panel" id="panel2">
+  <div class="card-head">
+    <div class="card-head-num">2</div>
+    <div class="card-head-title">Your Gift</div>
+  </div>
+  <div class="card-body">
+    <div class="notice">
+      <strong>All categories welcome.</strong> While beauty and wellness donations are always appreciated, we are actively expanding our range. Experiences, mentoring, professional services, travel, food and wine, art, sport, education, and technology gifts are all wonderful additions.
+    </div>
+    <div class="field" style="margin-bottom:16px;">
+      <label>Gift Category <span class="req">*</span></label>
+      <select id="category">
+        <option value="">Select a category…</option>
+        <option>Beauty & Wellness</option>
+        <option>Unique Experiences</option>
+        <option>Work Experience / Career Mentoring for Students</option>
+        <option>Professional Services (legal, financial, health)</option>
+        <option>Travel & Accommodation</option>
+        <option>Food & Wine / Hampers</option>
+        <option>Art, Homewares & Lifestyle</option>
+        <option>Sport & Fitness</option>
+        <option>Education & Tutoring</option>
+        <option>Tech & Digital Products</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:16px;">
+      <label>Prize Title <span class="req">*</span></label>
+      <input type="text" id="prizeTitle" placeholder="e.g. 'Luxury Facial Treatment for Two' or 'Year 10 Work Experience Week in Software'"/>
+    </div>
+    <div class="field" style="margin-bottom:16px;">
+      <label>Prize Description</label>
+      <textarea id="prizeDesc" placeholder="A few words is plenty — e.g. 'facial and blow dry', 'week of work experience at my architecture firm', 'curated wine and cheese hamper'. Emily will write a polished description for your review before it goes live."></textarea>
+      <p class="hint">No need to get the wording perfect. Emily will draft a description from what you share here and check it with you before use.</p>
+    </div>
+    <div class="field-grid col-2">
+      <div class="field">
+        <label>Estimated Value ($)</label>
+        <input type="number" id="estValue" placeholder="0" min="0"/>
+        <p class="hint">Approximate retail or market value. Leave blank if unsure.</p>
+      </div>
+      <div class="field">
+        <label>How will this be delivered?</label>
+        <select id="delivery">
+          <option value="">Please select…</option>
+          <option>Voucher or certificate (I will provide)</option>
+          <option>Physical item — drop off to school</option>
+          <option>Physical item — arrange collection</option>
+          <option>Digital delivery</option>
+          <option>Happy for Emily to arrange with me</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px;">
+      <label>Photos of your prize (optional)</label>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('photoInput').click()">
+        <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" onchange="handleFiles(this.files)"/>
+        <div class="upload-icon">&#128444;</div>
+        <div class="upload-main">Click to upload a photo</div>
+        <div class="upload-sub">JPG, PNG or GIF &mdash; up to 5 files. Not required &mdash; if you don't have one handy, Emily can follow up with you after submission.</div>
+      </div>
+      <div id="fileList" style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goTo(1)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(3)">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── STEP 3: EVENT PREFERENCE ── -->
+<div class="form-card step-panel" id="panel3">
+  <div class="card-head">
+    <div class="card-head-num">3</div>
+    <div class="card-head-title">Event Preference</div>
+  </div>
+  <div class="card-body">
+    <div class="notice">
+      <strong>Your preference matters.</strong> We will do our best to honour it. If we feel your prize would shine at a different event, Emily will reach out to discuss — no changes are made without your knowledge.
+    </div>
+    <div class="field" style="margin-bottom:20px;">
+      <label>Which event would you like your prize to feature at? <span class="req">*</span></label>
+    </div>
+    <div class="radio-group radio-grid-2">
+      <div class="radio-card">
+        <input type="radio" name="eventPref" id="ev1" value="Huntingtower Lunch (Sep 2026)"/>
+        <label for="ev1">
+          <div class="radio-icon">🌿</div>
+          <div class="radio-text">
+            <strong>Huntingtower Lunch</strong>
+            <span>September 2026 — 400+ attendees, online GalaBid auction</span>
+          </div>
+        </label>
+      </div>
+      <div class="radio-card">
+        <input type="radio" name="eventPref" id="ev2" value="125th Year Gala (Oct 2026)"/>
+        <label for="ev2">
+          <div class="radio-icon">✨</div>
+          <div class="radio-text">
+            <strong>125th Year Gala</strong>
+            <span>October 2026 — Milestone celebration, elevated format</span>
+          </div>
+        </label>
+      </div>
+      <div class="radio-card">
+        <input type="radio" name="eventPref" id="ev3" value="Fathers of Lauriston Dinner (Mar 2027)"/>
+        <label for="ev3">
+          <div class="radio-icon">🍷</div>
+          <div class="radio-text">
+            <strong>Fathers of Lauriston Dinner</strong>
+            <span>March 2027 — Father-focused audience</span>
+          </div>
+        </label>
+      </div>
+      <div class="radio-card">
+        <input type="radio" name="eventPref" id="ev4" value="Happy wherever it fits best"/>
+        <label for="ev4">
+          <div class="radio-icon">🎁</div>
+          <div class="radio-text">
+            <strong>Happy wherever it fits best</strong>
+            <span>We'll find the ideal home for your prize</span>
+          </div>
+        </label>
+      </div>
+    </div>
+    <div class="field" style="margin-top:20px;">
+      <label>Anything else you'd like us to know?</label>
+      <textarea id="extraNotes" placeholder="Any special conditions, preferences, or messages for Emily…" style="min-height:70px;"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goTo(2)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(4)">Review my pledge →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── STEP 4: REVIEW ── -->
+<div class="form-card step-panel" id="panel4">
+  <div class="card-head">
+    <div class="card-head-num">4</div>
+    <div class="card-head-title">Review & Submit</div>
+  </div>
+  <div class="card-body">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6;">Please review the details below before submitting. Once received, Emily will acknowledge your pledge within 48 hours.</p>
+    <div id="reviewContent" style="display:grid;gap:12px;"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goTo(3)">← Back</button>
+      <button class="btn btn-primary" onclick="submitForm()">Submit My Pledge ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SUCCESS ── -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">✓</div>
+  <h2>Thank you so much!</h2>
+  <p>Your pledge has been received and Emily will be in touch within 48 hours to acknowledge your generous contribution.</p>
+  <p style="margin-top:12px;">Questions? Contact Emily directly at <strong style="color:var(--navy)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c1a3a0b3b3a8afa6b5aeafa4ac81ada0b4b3a8b2b5aeafefb7a8a2efa4a5b4efa0b4">[email&#160;protected]</a></strong></p>
+</div>
+
+<div class="page-footer">
+  <span>Lauriston Girls' School Foundation</span>
+  <span class="gold-line">Confidential — Internal Use</span>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js">
+  let selectedFiles = [];
+  function handleFiles(files) {
+    for (var i = 0; i < files.length; i++) {
+      if (selectedFiles.length >= 5) break;
+      var f = files[i];
+      if (!selectedFiles.find(function(x){ return x.name === f.name; })) selectedFiles.push(f);
+    }
+    renderFileList();
+  }
+  function renderFileList() {
+    var fl = document.getElementById('fileList');
+    var zone = document.getElementById('uploadZone');
+    if (!fl) return;
+    if (selectedFiles.length === 0) { fl.innerHTML = ''; zone.classList.remove('has-files'); return; }
+    zone.classList.add('has-files');
+    fl.innerHTML = selectedFiles.map(function(f, i) {
+      return '<div class="file-chip">' + f.name + '<span class="file-chip-remove" onclick="removeFile(' + i + ')">&#215;</span></div>';
+    }).join('');
+  }
+  function removeFile(i) { selectedFiles.splice(i, 1); renderFileList(); }
+
+
+  document.getElementById('connection').addEventListener('change', function() {
+    var wrap = document.getElementById('referringFamilyWrap');
+    if (this.value === 'Asked by a Lauriston family') {
+      wrap.style.display = 'block';
+    } else {
+      wrap.style.display = 'none';
+      document.getElementById('referringFamily').value = '';
+    }
+  });
+
+</script><script>
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  function goTo(step) {
+    document.getElementById('panel' + currentStep).classList.remove('active');
+    // Update progress indicators
+    for (let i = 1; i <= totalSteps; i++) {
+      const dot = document.getElementById('dot' + i);
+      const lbl = document.getElementById('lbl' + i);
+      if (i < step) { dot.className = 'step-dot done'; dot.textContent = '✓'; }
+      else if (i === step) { dot.className = 'step-dot active'; dot.textContent = i; lbl.className = 'step-label active'; }
+      else { dot.className = 'step-dot'; dot.textContent = i; lbl.className = 'step-label'; }
+      if (i < totalSteps) {
+        document.getElementById('line' + i).className = 'step-line' + (i < step ? ' done' : '');
+      }
+    }
+    currentStep = step;
+    document.getElementById('panel' + step).classList.add('active');
+    if (step === 4) buildReview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function buildReview() {
+    const fields = [
+      ['Your Name', (document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value).trim()],
+      ['Email', document.getElementById('email').value],
+      ['Phone', document.getElementById('phone').value || '—'],
+      ['Family Name', document.getElementById('familyName').value || '—'],
+      ['Connection', document.getElementById('connection').value || '—'],
+      ['Organisation', document.getElementById('orgName').value || '—'],
+      ['Gift Category', document.getElementById('category').value || '—'],
+      ['Prize Title', document.getElementById('prizeTitle').value || '—'],
+      ['Description', document.getElementById('prizeDesc').value || '—'],
+      ['Estimated Value', document.getElementById('estValue').value ? '$' + document.getElementById('estValue').value : '—'],
+      ['Delivery Method', document.getElementById('delivery').value || '—'],
+      ['Event Preference', document.querySelector('input[name="eventPref"]:checked')?.value || '—'],
+      ['Acknowledgment Preference', document.querySelector('input[name="ackPref"]:checked')?.value || '—'],
+      ['Referring Family', document.getElementById('referringFamily').value || '—'],
+      ['Additional Notes', document.getElementById('extraNotes').value || '—'],
+    ];
+    const rc = document.getElementById('reviewContent');
+    rc.innerHTML = '';
+    fields.forEach(([k, v]) => {
+      rc.innerHTML += `<div style="display:grid;grid-template-columns:160px 1fr;gap:8px;padding:10px 14px;background:var(--off-white);border-radius:6px;font-size:13px;">
+        <span style="color:var(--muted);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.5px;padding-top:1px;">${k}</span>
+        <span style="color:var(--text);line-height:1.5;">${v}</span>
+      </div>`;
+    });
+  }
+
+ 
